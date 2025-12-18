@@ -1,0 +1,9 @@
+.git
+node_modules
+*.log
+*.md
+start-server.ps1
+*.ps1
+*.sh
+Dockerfile
+

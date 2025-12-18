@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="rw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DUHIGURE MU MIRYANGO - System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/system.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html">
+                <i class="bi bi-house-heart"></i> DUHIGURE MU MIRYANGO
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="guide.html">System Guide</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="system.html">System</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#family-registration">Register Family</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#performance-contracts">Performance Contracts</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- System Access Notice -->
+    <div class="container-fluid mt-5 pt-4">
+        <div class="alert alert-info alert-dismissible fade show" role="alert">
+            <h5 class="alert-heading"><i class="bi bi-info-circle me-2"></i>System Access</h5>
+            <p class="mb-2">This system is for entering family information and Performance Contracts. It can be used by:</p>
+            <ul class="mb-2">
+                <li><strong>Family Members:</strong> Register and enter information directly</li>
+                <li><strong>Intore mu Ikoranabuhanga:</strong> Assist families in their area with registration</li>
+                <li><strong>Administrative Authorities:</strong> Help families register and manage contracts</li>
+            </ul>
+            <p class="mb-0"><small>Need help? <a href="guide.html" class="alert-link">Read the complete system guide</a> or contact support.</small></p>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-lg-3 col-md-4 sidebar">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">Navigation</h5>
+                        <ul class="nav nav-pills flex-column">
+                            <li class="nav-item">
+                                <a class="nav-link active" href="#dashboard" data-section="dashboard">
+                                    <i class="bi bi-speedometer2 me-2"></i>Dashboard
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#family-registration" data-section="family-registration">
+                                    <i class="bi bi-house-add me-2"></i>Register Family
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#family-members" data-section="family-members">
+                                    <i class="bi bi-people me-2"></i>Family Members
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#performance-contracts" data-section="performance-contracts">
+                                    <i class="bi bi-clipboard-check me-2"></i>Performance Contracts
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#reports" data-section="reports">
+                                    <i class="bi bi-graph-up me-2"></i>Reports
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="col-lg-9 col-md-8">
+                <!-- Dashboard Section -->
+                <section id="dashboard" class="content-section">
+                    <h2 class="mb-4">Dashboard</h2>
+                    <div class="row g-4 mb-4">
+                        <div class="col-md-4">
+                            <div class="card text-white bg-primary shadow-sm">
+                                <div class="card-body">
+                                    <h5 class="card-title">Registered Families</h5>
+                                    <h2 class="display-4" id="totalFamilies">0</h2>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card text-white bg-success shadow-sm">
+                                <div class="card-body">
+                                    <h5 class="card-title">Active Contracts</h5>
+                                    <h2 class="display-4" id="activeContracts">0</h2>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card text-white bg-info shadow-sm">
+                                <div class="card-body">
+                                    <h5 class="card-title">Total Members</h5>
+                                    <h2 class="display-4" id="totalMembers">0</h2>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title">Recent Activity</h5>
+                            <div id="recentActivity">
+                                <p class="text-muted">No recent activity</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Family Registration Section -->
+                <section id="family-registration" class="content-section" style="display: none;">
+                    <h2 class="mb-4">Register Family</h2>
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+                            <form id="familyRegistrationForm" novalidate>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="familyName" class="form-label">Family Name <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control" id="familyName" required>
+                                        <div class="invalid-feedback">Please provide a family name.</div>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="familyHead" class="form-label">Family Head Name <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control" id="familyHead" required>
+                                        <div class="invalid-feedback">Please provide the family head's name.</div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="sector" class="form-label">Sector <span class="text-danger">*</span></label>
+                                        <select class="form-select" id="sector" required>
+                                            <option value="">Select Sector</option>
+                                            <option value="kibungo" selected>Kibungo</option>
+                                            <option value="other">Other</option>
+                                        </select>
+                                        <div class="invalid-feedback">Please select a sector.</div>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="cell" class="form-label">Cell <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control" id="cell" required>
+                                        <div class="invalid-feedback">Please provide the cell name.</div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="village" class="form-label">Village <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control" id="village" required>
+                                        <div class="invalid-feedback">Please provide the village name.</div>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="houseNumber" class="form-label">House Number</label>
+                                        <input type="text" class="form-control" id="houseNumber">
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="phone" class="form-label">Phone Number <span class="text-danger">*</span></label>
+                                        <input type="tel" class="form-control" id="phone" pattern="[0-9]{10}" required>
+                                        <div class="invalid-feedback">Please provide a valid 10-digit phone number.</div>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="email" class="form-label">Email Address</label>
+                                        <input type="email" class="form-control" id="email">
+                                        <div class="invalid-feedback">Please provide a valid email address.</div>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="registeredBy" class="form-label">Registered By <span class="text-danger">*</span></label>
+                                    <select class="form-select" id="registeredBy" required>
+                                        <option value="">Select Option</option>
+                                        <option value="self">Family Member (Self)</option>
+                                        <option value="intore">Intore mu Ikoranabuhanga</option>
+                                        <option value="admin">Administrative Authority</option>
+                                    </select>
+                                    <div class="invalid-feedback">Please select who is registering.</div>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="registrarName" class="form-label">Registrar Name <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" id="registrarName" required>
+                                    <div class="invalid-feedback">Please provide the registrar's name.</div>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Register Family</button>
+                                <button type="reset" class="btn btn-secondary">Reset Form</button>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Family Members Section -->
+                <section id="family-members" class="content-section" style="display: none;">
+                    <h2 class="mb-4">Family Members</h2>
+                    <div class="card shadow-sm mb-4">
+                        <div class="card-body">
+                            <h5 class="card-title">Add Family Member</h5>
+                            <form id="memberForm" novalidate>
+                                <input type="hidden" id="memberId">
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="selectFamily" class="form-label">Select Family <span class="text-danger">*</span></label>
+                                        <select class="form-select" id="selectFamily" required>
+                                            <option value="">Select Family</option>
+                                        </select>
+                                        <div class="invalid-feedback">Please select a family.</div>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="firstName" class="form-label">First Name <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control" id="firstName" required>
+                                        <div class="invalid-feedback">Please provide a first name.</div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="lastName" class="form-label">Last Name <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control" id="lastName" required>
+                                        <div class="invalid-feedback">Please provide a last name.</div>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="dateOfBirth" class="form-label">Date of Birth <span class="text-danger">*</span></label>
+                                        <input type="date" class="form-control" id="dateOfBirth" required>
+                                        <div class="invalid-feedback">Please provide date of birth.</div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="gender" class="form-label">Gender <span class="text-danger">*</span></label>
+                                        <select class="form-select" id="gender" required>
+                                            <option value="">Select Gender</option>
+                                            <option value="male">Male</option>
+                                            <option value="female">Female</option>
+                                        </select>
+                                        <div class="invalid-feedback">Please select gender.</div>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="relationship" class="form-label">Relationship to Head <span class="text-danger">*</span></label>
+                                        <select class="form-select" id="relationship" required>
+                                            <option value="">Select Relationship</option>
+                                            <option value="head">Head</option>
+                                            <option value="spouse">Spouse</option>
+                                            <option value="child">Child</option>
+                                            <option value="parent">Parent</option>
+                                            <option value="sibling">Sibling</option>
+                                            <option value="other">Other</option>
+                                        </select>
+                                        <div class="invalid-feedback">Please select relationship.</div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="education" class="form-label">Education Level</label>
+                                        <select class="form-select" id="education">
+                                            <option value="">Select Education Level</option>
+                                            <option value="none">None</option>
+                                            <option value="primary">Primary</option>
+                                            <option value="secondary">Secondary</option>
+                                            <option value="diploma">Diploma</option>
+                                            <option value="bachelor">Bachelor</option>
+                                            <option value="master">Master</option>
+                                            <option value="phd">PhD</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="occupation" class="form-label">Occupation</label>
+                                        <input type="text" class="form-control" id="occupation">
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="idNumber" class="form-label">National ID Number</label>
+                                    <input type="text" class="form-control" id="idNumber" pattern="[0-9]{16}">
+                                    <div class="invalid-feedback">Please provide a valid 16-digit ID number.</div>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Add Member</button>
+                                <button type="reset" class="btn btn-secondary">Reset Form</button>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title">Family Members List</h5>
+                            <div id="membersList">
+                                <p class="text-muted">No members added yet. Please add family members above.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Performance Contracts Section -->
+                <section id="performance-contracts" class="content-section" style="display: none;">
+                    <h2 class="mb-4">Performance Contracts (Imihigo)</h2>
+                    
+                    <!-- Family-Level Contracts -->
+                    <div class="card shadow-sm mb-4">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="mb-0">Family-Level Performance Contract</h5>
+                        </div>
+                        <div class="card-body">
+                            <form id="familyContractForm" novalidate>
+                                <div class="mb-3">
+                                    <label for="contractFamily" class="form-label">Select Family <span class="text-danger">*</span></label>
+                                    <select class="form-select" id="contractFamily" required>
+                                        <option value="">Select Family</option>
+                                    </select>
+                                    <div class="invalid-feedback">Please select a family.</div>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="contractTitle" class="form-label">Contract Title <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" id="contractTitle" required>
+                                    <div class="invalid-feedback">Please provide a contract title.</div>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="contractDescription" class="form-label">Description <span class="text-danger">*</span></label>
+                                    <textarea class="form-control" id="contractDescription" rows="4" required></textarea>
+                                    <div class="invalid-feedback">Please provide a description.</div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="startDate" class="form-label">Start Date <span class="text-danger">*</span></label>
+                                        <input type="date" class="form-control" id="startDate" required>
+                                        <div class="invalid-feedback">Please select a start date.</div>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="endDate" class="form-label">End Date <span class="text-danger">*</span></label>
+                                        <input type="date" class="form-control" id="endDate" required>
+                                        <div class="invalid-feedback">Please select an end date.</div>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="targetValue" class="form-label">Target Value/Goal</label>
+                                    <input type="text" class="form-control" id="targetValue" placeholder="e.g., 100%, 50 units, etc.">
+                                </div>
+                                <button type="submit" class="btn btn-primary">Create Family Contract</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Individual Member Contracts -->
+                    <div class="card shadow-sm">
+                        <div class="card-header bg-success text-white">
+                            <h5 class="mb-0">Individual Member Performance Contract</h5>
+                        </div>
+                        <div class="card-body">
+                            <form id="memberContractForm" novalidate>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="memberContractFamily" class="form-label">Select Family <span class="text-danger">*</span></label>
+                                        <select class="form-select" id="memberContractFamily" required>
+                                            <option value="">Select Family</option>
+                                        </select>
+                                        <div class="invalid-feedback">Please select a family.</div>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="memberContractMember" class="form-label">Select Member <span class="text-danger">*</span></label>
+                                        <select class="form-select" id="memberContractMember" required>
+                                            <option value="">Select Member</option>
+                                        </select>
+                                        <div class="invalid-feedback">Please select a member.</div>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="memberContractTitle" class="form-label">Contract Title <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" id="memberContractTitle" required>
+                                    <div class="invalid-feedback">Please provide a contract title.</div>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="memberContractDescription" class="form-label">Description <span class="text-danger">*</span></label>
+                                    <textarea class="form-control" id="memberContractDescription" rows="4" required></textarea>
+                                    <div class="invalid-feedback">Please provide a description.</div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="memberStartDate" class="form-label">Start Date <span class="text-danger">*</span></label>
+                                        <input type="date" class="form-control" id="memberStartDate" required>
+                                        <div class="invalid-feedback">Please select a start date.</div>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="memberEndDate" class="form-label">End Date <span class="text-danger">*</span></label>
+                                        <input type="date" class="form-control" id="memberEndDate" required>
+                                        <div class="invalid-feedback">Please select an end date.</div>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="memberTargetValue" class="form-label">Target Value/Goal</label>
+                                    <input type="text" class="form-control" id="memberTargetValue" placeholder="e.g., 100%, 50 units, etc.">
+                                </div>
+                                <button type="submit" class="btn btn-success">Create Member Contract</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Contracts List -->
+                    <div class="card shadow-sm mt-4">
+                        <div class="card-body">
+                            <h5 class="card-title">Active Performance Contracts</h5>
+                            <div id="contractsList">
+                                <p class="text-muted">No contracts created yet.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Reports Section -->
+                <section id="reports" class="content-section" style="display: none;">
+                    <h2 class="mb-4">Reports</h2>
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title">Generate Report</h5>
+                            <form id="reportForm">
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="reportType" class="form-label">Report Type</label>
+                                        <select class="form-select" id="reportType">
+                                            <option value="family">Family Report</option>
+                                            <option value="member">Member Report</option>
+                                            <option value="contract">Contract Report</option>
+                                            <option value="summary">Summary Report</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="reportFamily" class="form-label">Select Family</label>
+                                        <select class="form-select" id="reportFamily">
+                                            <option value="">All Families</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Generate Report</button>
+                            </form>
+                            <div id="reportOutput" class="mt-4"></div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/system.js"></script>
+</body>
+</html>
+

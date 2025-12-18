@@ -1,0 +1,258 @@
+/* System Page Styles */
+.sidebar {
+    position: sticky;
+    top: 80px;
+    height: calc(100vh - 80px);
+    overflow-y: auto;
+}
+
+.sidebar .card {
+    position: sticky;
+    top: 20px;
+}
+
+.sidebar .nav-link {
+    color: #333;
+    padding: 12px 15px;
+    border-radius: 5px;
+    margin-bottom: 5px;
+    transition: all 0.3s ease;
+}
+
+.sidebar .nav-link:hover {
+    background-color: #e9ecef;
+    color: var(--primary-color);
+}
+
+.sidebar .nav-link.active {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.content-section {
+    padding: 20px;
+    animation: fadeIn 0.5s ease-in;
+}
+
+/* Dashboard Cards */
+.card.text-white {
+    border-radius: 10px;
+}
+
+.card.text-white .card-body {
+    padding: 30px;
+}
+
+.card.text-white h2 {
+    font-weight: bold;
+}
+
+/* Form Styles */
+.form-control.is-invalid,
+.form-select.is-invalid {
+    border-color: #dc3545;
+}
+
+.form-control.is-valid,
+.form-select.is-valid {
+    border-color: #28a745;
+}
+
+/* Members List */
+.member-card {
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 15px;
+    background: white;
+    transition: all 0.3s ease;
+}
+
+.member-card:hover {
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transform: translateX(5px);
+}
+
+.member-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.member-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.member-info-item {
+    display: flex;
+    align-items: center;
+}
+
+.member-info-item i {
+    margin-right: 5px;
+    color: var(--primary-color);
+}
+
+/* Contract Cards */
+.contract-card {
+    border-left: 4px solid var(--primary-color);
+    padding: 20px;
+    margin-bottom: 20px;
+    background: white;
+    border-radius: 5px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.contract-card.family-contract {
+    border-left-color: var(--primary-color);
+}
+
+.contract-card.member-contract {
+    border-left-color: var(--success-color);
+}
+
+.contract-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    margin-bottom: 15px;
+}
+
+.contract-status {
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.contract-status.active {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.contract-status.completed {
+    background-color: #d1ecf1;
+    color: #0c5460;
+}
+
+.contract-status.pending {
+    background-color: #fff3cd;
+    color: #856404;
+}
+
+.contract-progress {
+    margin-top: 15px;
+}
+
+.progress {
+    height: 25px;
+    border-radius: 10px;
+    background-color: #e9ecef;
+}
+
+.progress-bar {
+    border-radius: 10px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Table Styles */
+.table {
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.table thead {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.table tbody tr {
+    transition: background-color 0.3s ease;
+}
+
+.table tbody tr:hover {
+    background-color: #f8f9fa;
+}
+
+/* Badge Styles */
+.badge {
+    padding: 6px 12px;
+    font-weight: 500;
+    border-radius: 5px;
+}
+
+/* Alert Styles */
+.alert {
+    border-radius: 8px;
+    border: none;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Action Buttons */
+.btn-action {
+    padding: 5px 10px;
+    margin: 0 3px;
+    font-size: 14px;
+}
+
+/* Empty State */
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: #6c757d;
+}
+
+.empty-state i {
+    font-size: 64px;
+    margin-bottom: 20px;
+    opacity: 0.5;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .sidebar {
+        position: relative;
+        height: auto;
+        margin-bottom: 30px;
+    }
+    
+    .sidebar .card {
+        position: relative;
+        top: 0;
+    }
+}
+
+@media (max-width: 768px) {
+    .content-section {
+        padding: 10px;
+    }
+    
+    .member-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .contract-header {
+        flex-direction: column;
+    }
+}
+
+/* Print Styles */
+@media print {
+    .sidebar,
+    .navbar,
+    .btn {
+        display: none;
+    }
+    
+    .content-section {
+        padding: 0;
+    }
+}
+

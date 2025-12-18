@@ -1,0 +1,26 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: duhigure-web
+  labels:
+    app: duhigure-web
+  annotations:
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: duhigure.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: duhigure-web
+                port:
+                  number: 80
+  tls:
+    - hosts:
+        - duhigure.local
+      secretName: duhigure-tls
+
