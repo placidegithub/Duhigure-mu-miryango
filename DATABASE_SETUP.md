@@ -4,7 +4,7 @@
 
 **Currently using: Browser Local Storage (NOT SQLite)**
 
-The application currently uses **browser Local Storage** to store data. This is a temporary solution for the prototype/demonstration version.
+The application currently uses **browser Local Storage** to store data. This is a temporary solution for the prototype/demonstration versions.
 
 ### Current Storage Method:
 - **Location**: Browser's Local Storage (client-side only)
